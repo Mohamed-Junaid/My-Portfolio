@@ -14,9 +14,12 @@ import { useLanguage } from '@/context/LanguageContext'
 import { LanguageToggle } from '@/components/ui/LanguageToggle'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { EDITORIAL_EASE } from '@/components/ui/MotionPrimitives'
+import { trackEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 const SECTION_IDS = ['about', 'skills', 'experience', 'projects', 'education', 'contact']
+
+const trackContact = () => trackEvent('click_contact', { location: 'navbar' })
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -123,6 +126,7 @@ export function Navbar() {
                 <li key={link.href}>
                   <a
                     href={link.href}
+                    onClick={link.id === 'contact' ? trackContact : undefined}
                     className={cn(
                       'relative py-1.5 text-[13px] tracking-wide transition-colors duration-300',
                       isActive ? 'text-ivory' : 'text-stone hover:text-ivory'
@@ -149,6 +153,7 @@ export function Navbar() {
 
             <a
               href="#contact"
+              onClick={trackContact}
               className="hidden items-center gap-1.5 border border-ivory/25 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ivory transition-all duration-300 hover:border-accent hover:bg-accent hover:text-obsidian md:inline-flex"
             >
               <span>{t.nav.letsTalk}</span>
@@ -189,7 +194,10 @@ export function Navbar() {
                 >
                   <a
                     href={link.href}
-                    onClick={() => setOpen(false)}
+                    onClick={() => {
+                      if (link.id === 'contact') trackContact()
+                      setOpen(false)
+                    }}
                     className="flex items-center justify-between py-4"
                   >
                     <span className="font-serif text-3xl text-ivory">{link.label}</span>

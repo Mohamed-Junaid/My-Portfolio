@@ -8,6 +8,7 @@ import {
 import './globals.css'
 import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { LanguageProvider } from '@/context/LanguageContext'
+import { GA_MEASUREMENT_ID } from '@/lib/analytics'
 import { siteConfig } from '@/data/site'
 
 const sans = Plus_Jakarta_Sans({
@@ -141,6 +142,19 @@ export default function RootLayout({
       className={`${sans.variable} ${serif.variable} ${mono.variable} ${cairo.variable}`}
     >
       <head>
+        {GA_MEASUREMENT_ID && (
+          <>
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+            />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`,
+              }}
+            />
+          </>
+        )}
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var l=localStorage.getItem('cv_locale');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';document.documentElement.classList.add('rtl');}}catch(e){}})()`,

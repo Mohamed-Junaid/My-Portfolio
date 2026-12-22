@@ -116,6 +116,10 @@ vercel          # preview deployment
 vercel --prod   # production deployment
 ```
 
+### 📊 Google Analytics
+
+GA4 runs in production builds using the Measurement ID in `lib/analytics.ts`, and is off in `npm run dev`. To use a different property, change it there or set `NEXT_PUBLIC_GA_ID` and redeploy; an empty value turns analytics off.
+
 ### 🌐 Connect a Custom Domain
 
 1. In your Vercel project → **Settings → Domains**.

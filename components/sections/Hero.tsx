@@ -10,6 +10,7 @@ import { EDITORIAL_EASE, Magnetic, TextMaskReveal } from '@/components/ui/Motion
 import { useProfileImage } from '@/lib/useProfileImage'
 import { siteConfig } from '@/data/site'
 import { useLanguage } from '@/context/LanguageContext'
+import { trackEvent } from '@/lib/analytics'
 
 export function Hero() {
   const { t, isArabic } = useLanguage()
@@ -121,7 +122,11 @@ export function Hero() {
             className="mt-10 flex flex-wrap items-center gap-4"
           >
             <Magnetic>
-              <ButtonLink href="#projects" variant="primary">
+              <ButtonLink
+                href="#projects"
+                variant="primary"
+                onClick={() => trackEvent('click_view_projects', { location: 'hero' })}
+              >
                 <span>{t.hero.viewProjects}</span>
                 <ArrowUpRight
                   size={16}
@@ -145,6 +150,7 @@ export function Hero() {
                     : undefined
                 }
                 variant="secondary"
+                onClick={() => trackEvent('click_download_resume', { location: 'hero' })}
               >
                 <Download size={15} />
                 <span>{t.hero.downloadResume}</span>
@@ -153,6 +159,7 @@ export function Hero() {
 
             <a
               href="#contact"
+              onClick={() => trackEvent('click_contact', { location: 'hero' })}
               className="ms-1 inline-flex items-center gap-1.5 border-b border-ivory/25 pb-1 text-sm text-ivory/80 transition-colors hover:border-accent hover:text-accent"
             >
               {t.hero.contactMe}
@@ -165,7 +172,7 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 1.08 }}
             className="mt-10"
           >
-            <SocialLinks />
+            <SocialLinks location="hero" />
           </motion.div>
         </div>
       </div>

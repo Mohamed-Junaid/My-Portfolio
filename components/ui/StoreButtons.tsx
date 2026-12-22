@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
+import { trackEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 function GooglePlayIcon({ size = 15 }: { size?: number }) {
@@ -26,17 +27,20 @@ function AppleIcon({ size = 17 }: { size?: number }) {
 type Props = {
   playStoreUrl?: string
   appStoreUrl?: string
+  projectName?: string
 }
 
 function StoreLink({
   href,
   label,
   disabledTitle,
+  onClick,
   children,
 }: {
   href?: string
   label: string
   disabledTitle?: string
+  onClick?: () => void
   children: React.ReactNode
 }) {
   const enabled = Boolean(href)
@@ -64,6 +68,7 @@ function StoreLink({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
+      onClick={onClick}
       className={cn(
         base,
         'border-ivory/20 text-ivory hover:border-accent hover:bg-accent hover:text-obsidian'
@@ -78,7 +83,7 @@ function StoreLink({
   )
 }
 
-export function StoreButtons({ playStoreUrl, appStoreUrl }: Props) {
+export function StoreButtons({ playStoreUrl, appStoreUrl, projectName }: Props) {
   const { t } = useLanguage()
   const sb = t.projects.storeButtons
 
@@ -88,6 +93,11 @@ export function StoreButtons({ playStoreUrl, appStoreUrl }: Props) {
         href={playStoreUrl}
         label={`${sb.getItOn} ${sb.googlePlay}`}
         disabledTitle={sb.comingSoon}
+        onClick={() =>
+          trackEvent('click_google_play', {
+            project: projectName ?? 'unknown',
+          })
+        }
       >
         <GooglePlayIcon />
         <span>{sb.googlePlay}</span>
@@ -96,6 +106,11 @@ export function StoreButtons({ playStoreUrl, appStoreUrl }: Props) {
         href={appStoreUrl}
         label={`${sb.downloadOn} ${sb.appStore}`}
         disabledTitle={sb.comingSoon}
+        onClick={() =>
+          trackEvent('click_app_store', {
+            project: projectName ?? 'unknown',
+          })
+        }
       >
         <AppleIcon />
         <span>{sb.appStore}</span>
