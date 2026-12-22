@@ -116,9 +116,9 @@ vercel          # preview deployment
 vercel --prod   # production deployment
 ```
 
-### 📊 Google Analytics
+### 📊 Analytics
 
-GA4 runs in production builds using the Measurement ID in `lib/analytics.ts`, and is off in `npm run dev`. To use a different property, change it there or set `NEXT_PUBLIC_GA_ID` and redeploy; an empty value turns analytics off.
+Visits and `click_*` events go to [Umami](https://cloud.umami.is) in production builds; analytics is off in `npm run dev`. The website ID and allowed domains are in `lib/analytics.ts`.
 
 ### 🌐 Connect a Custom Domain
 
