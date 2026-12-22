@@ -255,7 +255,7 @@ export const translations: Record<Locale, Translations> = {
           role: 'Flutter Developer Intern',
           period: 'Oct 2023 – Feb 2024',
           highlights: [
-            'Completed 4-month Mobile App Development course with NETD certification',
+            'Completed a 4-month Mobile App Development course (NETD certified) prior to the internship',
             'Developed 3 Flutter mobile applications',
             'UI development',
             'REST API integration',
@@ -515,7 +515,7 @@ export const translations: Record<Locale, Translations> = {
           role: 'متدرب مطور فلاتر',
           period: 'أكتوبر 2023 – فبراير 2024',
           highlights: [
-            'إتمام دورة مكثفة لمدة 4 أشهر في تطوير تطبيقات فلاتر مع شهادة NETD المعتمدة',
+            'إتمام دورة تطوير تطبيقات الهواتف لمدة 4 أشهر (بشهادة NETD معتمدة) قبل فترة التدريب العملي',
             'تطوير 3 تطبيقات هواتف محمولة بتقنية فلاتر',
             'بناء وتطوير واجهات المستخدم التفاعلية',
             'ربط وتكامل واجهات REST APIs',

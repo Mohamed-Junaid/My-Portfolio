@@ -148,7 +148,7 @@ export const experiences: Experience[] = [
     role: 'Flutter Developer Intern',
     period: 'Oct 2023 – Feb 2024',
     highlights: [
-      'Completed 4-month Mobile App Development course with NETD certification',
+      'Completed a 4-month Mobile App Development course (NETD certified) prior to the internship',
       'Developed 3 Flutter mobile applications',
       'UI development',
       'REST API integration',
