@@ -1,5 +1,5 @@
 /**
- * Google Analytics 4 / Google Tag Manager event tracking helper.
+ * Google Analytics 4 event tracking helper.
  * Tracks page opens and distinct click_* events without sending any PII.
  */
 
@@ -21,15 +21,15 @@ export function trackEvent(eventName: string, params?: EventParams) {
   if (typeof window === 'undefined') return
 
   const payload: EventParams = {
+    send_to: GA_MEASUREMENT_ID,
     ...params,
-    transport_type: 'beacon',
   }
 
   try {
-    window.dataLayer = window.dataLayer ?? []
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, payload)
     } else {
+      window.dataLayer = window.dataLayer ?? []
       ;(function (..._args: unknown[]) {
         window.dataLayer?.push(arguments)
       })('event', eventName, payload)
