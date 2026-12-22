@@ -6,7 +6,7 @@
 export const GA_MEASUREMENT_ID =
   process.env.NEXT_PUBLIC_GA_ID ?? 'G-R90WRM3PC2'
 
-export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? ''
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? 'GTM-M88P7FKN'
 
 type EventParams = Record<string, string | number | boolean | undefined>
 
