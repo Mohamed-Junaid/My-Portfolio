@@ -18,10 +18,8 @@ import { Reveal } from '@/components/ui/Reveal'
 import { Button } from '@/components/ui/Button'
 import { siteConfig } from '@/data/site'
 import { useLanguage } from '@/context/LanguageContext'
-import { trackEvent } from '@/lib/analytics'
 
 type Detail = {
-  key: string
   Icon: LucideIcon | ComponentType<{ size?: string | number; className?: string }>
   label: string
   value: string
@@ -39,7 +37,6 @@ export function Contact() {
 
   const details: Detail[] = [
     {
-      key: 'email',
       Icon: Mail,
       label: t.contact.labels.email,
       value: siteConfig.email,
@@ -47,7 +44,6 @@ export function Contact() {
       dir: 'ltr',
     },
     {
-      key: 'phone',
       Icon: Phone,
       label: t.contact.labels.phone,
       value: siteConfig.phone,
@@ -55,7 +51,6 @@ export function Contact() {
       dir: 'ltr',
     },
     {
-      key: 'whatsapp',
       Icon: WhatsAppIcon,
       label: t.contact.labels.whatsapp,
       value: t.contact.values.whatsappChat,
@@ -63,7 +58,6 @@ export function Contact() {
       external: true,
     },
     {
-      key: 'linkedin',
       Icon: Linkedin,
       label: t.contact.labels.linkedin,
       value: t.contact.values.linkedinConnect,
@@ -71,7 +65,6 @@ export function Contact() {
       external: true,
     },
     {
-      key: 'instagram',
       Icon: Instagram,
       label: t.contact.labels.instagram,
       value: '@junu__14',
@@ -80,7 +73,6 @@ export function Contact() {
       dir: 'ltr',
     },
     {
-      key: 'location',
       Icon: MapPin,
       label: t.contact.labels.location,
       value: t.contact.values.locationVal,
@@ -96,8 +88,6 @@ export function Contact() {
     const email = String(data.get('email') ?? '')
     const subject = String(data.get('subject') ?? '')
     const message = String(data.get('message') ?? '')
-
-    trackEvent('submit_contact_form', { location: 'contact_form' })
 
     const body = `Name: ${name}%0AEmail: ${email}%0A%0A${message}`
     window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
@@ -141,22 +131,14 @@ export function Contact() {
               <p className="studio-muted mt-1 text-sm">{t.contact.getInTouchSub}</p>
 
               <div className="mt-5 space-y-2.5">
-                {details.map(({ key, Icon, label, value, href, external, dir }) => {
+                {details.map(({ Icon, label, value, href, external, dir }) => {
                   const isLink = href !== '#'
                   return (
                     <a
                       key={label}
                       href={href}
                       aria-disabled={!isLink}
-                      onClick={(e) => {
-                        if (!isLink) {
-                          e.preventDefault()
-                        } else {
-                          trackEvent(`click_${key}`, {
-                            location: 'contact_section',
-                          })
-                        }
-                      }}
+                      onClick={!isLink ? (e) => e.preventDefault() : undefined}
                       {...(external
                         ? { target: '_blank', rel: 'noopener noreferrer' }
                         : {})}

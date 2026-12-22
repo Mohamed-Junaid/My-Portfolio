@@ -1,7 +1,6 @@
 'use client'
 
 import { useLanguage } from '@/context/LanguageContext'
-import { trackEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 type LanguageToggleProps = {
@@ -22,10 +21,7 @@ export function LanguageToggle({ className }: LanguageToggleProps) {
     >
       <button
         type="button"
-        onClick={() => {
-          setLocale('en')
-          trackEvent('click_language_en')
-        }}
+        onClick={() => setLocale('en')}
         aria-pressed={locale === 'en'}
         aria-label="Switch to English"
         className={cn(
@@ -38,10 +34,7 @@ export function LanguageToggle({ className }: LanguageToggleProps) {
       <span aria-hidden className="text-ivory/35">/</span>
       <button
         type="button"
-        onClick={() => {
-          setLocale('ar')
-          trackEvent('click_language_ar')
-        }}
+        onClick={() => setLocale('ar')}
         aria-pressed={locale === 'ar'}
         aria-label="التبديل إلى العربية"
         className={cn(

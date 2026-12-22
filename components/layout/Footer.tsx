@@ -62,7 +62,7 @@ export function Footer() {
         <p className="font-mono text-[11px] tracking-wider text-stone/75">
           © {year} {displayName}. {t.footer.rights}
         </p>
-        <SocialLinks location="footer" />
+        <SocialLinks />
       </div>
     </footer>
   )

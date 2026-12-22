@@ -14,7 +14,6 @@ import { useLanguage } from '@/context/LanguageContext'
 import { LanguageToggle } from '@/components/ui/LanguageToggle'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { EDITORIAL_EASE } from '@/components/ui/MotionPrimitives'
-import { trackEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 const SECTION_IDS = ['about', 'skills', 'experience', 'projects', 'education', 'contact']
@@ -150,7 +149,6 @@ export function Navbar() {
 
             <a
               href="#contact"
-              onClick={() => trackEvent('click_contact', { location: 'navbar' })}
               className="hidden items-center gap-1.5 border border-ivory/25 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ivory transition-all duration-300 hover:border-accent hover:bg-accent hover:text-obsidian md:inline-flex"
             >
               <span>{t.nav.letsTalk}</span>

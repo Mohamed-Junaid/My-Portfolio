@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useTheme } from 'next-themes'
 import { Moon, Sun } from 'lucide-react'
-import { trackEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 type ViewTransitionDocument = Document & {
@@ -23,7 +22,6 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   const handleToggle = () => {
     const next = isDark ? 'light' : 'dark'
-    trackEvent(`click_theme_${next}`)
     const doc = document as ViewTransitionDocument
     const prefersReduced =
       typeof window !== 'undefined' &&

@@ -92,7 +92,6 @@ function ProjectCard({
 
         <div className="mt-auto pt-6">
           <StoreButtons
-            projectName={project.name}
             playStoreUrl={project.playStoreUrl || undefined}
             appStoreUrl={project.appStoreUrl || undefined}
           />
