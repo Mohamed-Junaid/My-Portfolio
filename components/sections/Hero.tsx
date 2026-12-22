@@ -1,137 +1,181 @@
 'use client'
 
-import { motion, type Variants } from 'framer-motion'
-import { ArrowDown, Download, FolderGit2, Mail, MapPin } from 'lucide-react'
+import Image from 'next/image'
+import { motion } from 'framer-motion'
+import { ArrowUpRight, Download } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/Button'
 import { SocialLinks } from '@/components/ui/SocialLinks'
 import { HeroPhoto } from '@/components/ui/HeroPhoto'
+import { EDITORIAL_EASE, Magnetic, TextMaskReveal } from '@/components/ui/MotionPrimitives'
+import { useProfileImage } from '@/lib/useProfileImage'
 import { siteConfig } from '@/data/site'
 import { useLanguage } from '@/context/LanguageContext'
-
-const container: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
-}
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
-  },
-}
+import { trackEvent } from '@/lib/analytics'
 
 export function Hero() {
   const { t, isArabic } = useLanguage()
+  const showPhoto = useProfileImage()
+
+  const nameParts = t.hero.name.trim().split(' ')
+  const firstName = nameParts[0] ?? t.hero.name
+  const lastName = nameParts.slice(1).join(' ')
 
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden pt-28 pb-20"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pb-12 pt-24"
     >
-      {/* floating decorative shapes */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <span className="absolute left-[10%] rtl:left-auto rtl:right-[10%] top-[22%] h-3 w-3 animate-float rounded-full bg-accent/50 [animation-delay:-2s]" />
-        <span className="absolute bottom-[24%] left-[18%] rtl:left-auto rtl:right-[18%] h-2.5 w-2.5 animate-float rounded-full bg-emerald-400/50" />
-      </div>
-
-      {/* Portrait bleeding in from the right / left in RTL (remote-toggle controlled) */}
+      {/* Desktop studio portrait with scroll-linked parallax */}
       <HeroPhoto />
 
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="visible"
-        className="section relative z-10 flex flex-col items-center text-center md:items-start md:pe-[36%] md:ps-0 md:text-start"
-      >
-        <motion.span
-          variants={item}
-          className="glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-muted"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-          </span>
-          {t.hero.availableBadge}
-        </motion.span>
+      {/* Main content */}
+      <div className="section relative z-10 my-auto py-12 lg:py-20">
+        <div className="max-w-2xl lg:max-w-[60%]">
+          {/* Mobile editorial portrait */}
+          {showPhoto && (
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.3, ease: EDITORIAL_EASE }}
+              className="mb-8 flex items-center gap-4 lg:hidden"
+            >
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-accent/35">
+                <Image
+                  src={siteConfig.profile.image}
+                  alt={t.hero.name}
+                  fill
+                  priority
+                  quality={95}
+                  sizes="64px"
+                  className="object-cover object-[center_14%]"
+                />
+              </div>
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                  {t.hero.availableBadge}
+                </p>
+                <p className="mt-1 text-xs text-stone">{t.hero.location}</p>
+              </div>
+            </motion.div>
+          )}
 
-        <motion.p
-          variants={item}
-          className="mb-3 flex items-center gap-2 text-sm font-medium text-muted"
-        >
-          <MapPin size={15} className="text-accent" />
-          {t.hero.location}
-        </motion.p>
-
-        <motion.h1
-          variants={item}
-          className="whitespace-nowrap text-[clamp(1.9rem,4.4vw,3.5rem)] font-bold leading-[1.08] tracking-tight"
-        >
-          {t.hero.greetingPrefix} <span className="gradient-text">{t.hero.name}</span>
-        </motion.h1>
-
-        <motion.p
-          variants={item}
-          className="mt-4 text-xl font-medium text-muted sm:text-2xl"
-        >
-          {t.hero.role}
-        </motion.p>
-
-        <motion.p
-          variants={item}
-          className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-muted sm:text-lg"
-        >
-          {t.hero.description}
-        </motion.p>
-
-        <motion.div
-          variants={item}
-          className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap md:justify-start"
-        >
-          <ButtonLink
-            href={siteConfig.resumeUrl}
-            download={siteConfig.resumeUrl.startsWith('http') ? undefined : siteConfig.resumeDownloadName}
-            target={siteConfig.resumeUrl.startsWith('http') ? '_blank' : undefined}
-            rel={siteConfig.resumeUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
-            variant="primary"
-            className="w-full whitespace-nowrap sm:w-auto"
+          {/* Subtle status metadata — no puffy pill */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.45, ease: EDITORIAL_EASE }}
+            className="mb-7 hidden items-center gap-3 lg:flex"
           >
-            <Download size={18} />
-            {t.hero.downloadResume}
-          </ButtonLink>
-          <ButtonLink href="#contact" variant="secondary" className="w-full whitespace-nowrap sm:w-auto">
-            <Mail size={18} />
-            {t.hero.contactMe}
-          </ButtonLink>
-          <ButtonLink href="#projects" variant="secondary" className="w-full whitespace-nowrap sm:w-auto">
-            <FolderGit2 size={18} />
-            {t.hero.viewProjects}
-          </ButtonLink>
-        </motion.div>
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+              {t.hero.availableBadge}
+            </span>
+            <span aria-hidden className="h-px w-8 bg-ivory/20" />
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-stone">
+              {t.hero.location}
+            </span>
+          </motion.div>
 
-        <motion.div variants={item} className="mt-10">
-          <SocialLinks />
-        </motion.div>
-      </motion.div>
+          {/* Editorial display headline */}
+          <h1
+            className={
+              isArabic
+                ? 'font-arabic text-[clamp(2.8rem,7vw,5.5rem)] font-semibold leading-[1.08] tracking-tight text-ivory'
+                : 'font-serif text-[clamp(3.2rem,7vw,6.2rem)] font-normal leading-[0.98] tracking-[-0.02em] text-ivory'
+            }
+          >
+            <TextMaskReveal immediate delay={0.52}>
+              {firstName}
+            </TextMaskReveal>
+            {lastName && (
+              <TextMaskReveal immediate delay={0.62}>
+                <span className="text-accent-soft">{lastName}</span>
+              </TextMaskReveal>
+            )}
+          </h1>
 
-      {/* scroll cue */}
-      <motion.a
-        href="#about"
-        aria-label={t.hero.scrollAria}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted"
-      >
-        <motion.span
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity }}
-          className="flex flex-col items-center gap-1 text-xs"
-        >
-          <ArrowDown size={18} />
-        </motion.span>
-      </motion.a>
+          {/* Role line */}
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.76, ease: EDITORIAL_EASE }}
+            className="mt-6 text-lg font-medium tracking-wide text-ivory/90 sm:text-xl"
+          >
+            {t.hero.role}
+          </motion.p>
+
+          {/* Bio lead */}
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.86, ease: EDITORIAL_EASE }}
+            className="mt-5 max-w-xl text-pretty text-[15px] leading-[1.75] text-stone sm:text-base"
+          >
+            {t.hero.description}
+          </motion.p>
+
+          {/* Actions */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.96, ease: EDITORIAL_EASE }}
+            className="mt-10 flex flex-wrap items-center gap-4"
+          >
+            <Magnetic>
+              <ButtonLink
+                href="#projects"
+                variant="primary"
+                onClick={() => trackEvent('click_view_projects', { location: 'hero' })}
+              >
+                <span>{t.hero.viewProjects}</span>
+                <ArrowUpRight
+                  size={16}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5"
+                />
+              </ButtonLink>
+            </Magnetic>
+
+            <Magnetic>
+              <ButtonLink
+                href={siteConfig.resumeUrl}
+                download={
+                  siteConfig.resumeUrl.startsWith('http')
+                    ? undefined
+                    : siteConfig.resumeDownloadName
+                }
+                target={siteConfig.resumeUrl.startsWith('http') ? '_blank' : undefined}
+                rel={
+                  siteConfig.resumeUrl.startsWith('http')
+                    ? 'noopener noreferrer'
+                    : undefined
+                }
+                variant="secondary"
+                onClick={() => trackEvent('click_download_resume', { location: 'hero' })}
+              >
+                <Download size={15} />
+                <span>{t.hero.downloadResume}</span>
+              </ButtonLink>
+            </Magnetic>
+
+            <a
+              href="#contact"
+              onClick={() => trackEvent('click_contact', { location: 'hero' })}
+              className="ms-1 inline-flex items-center gap-1.5 border-b border-ivory/25 pb-1 text-sm text-ivory/80 transition-colors hover:border-accent hover:text-accent"
+            >
+              {t.hero.contactMe}
+            </a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 1.08 }}
+            className="mt-10"
+          >
+            <SocialLinks location="hero" />
+          </motion.div>
+        </div>
+      </div>
     </section>
   )
 }

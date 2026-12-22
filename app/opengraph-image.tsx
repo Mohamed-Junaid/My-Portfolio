@@ -14,64 +14,73 @@ export default function OpengraphImage() {
           width: '100%',
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'center',
-          padding: '80px',
-          backgroundColor: '#06080f',
+          justifyContent: 'space-between',
+          padding: '76px 84px',
+          backgroundColor: '#0A0A09',
           backgroundImage:
-            'radial-gradient(circle at 20% 20%, #0A84FF33, transparent 45%), radial-gradient(circle at 80% 70%, #5AC8FA22, transparent 45%)',
-          color: '#fff',
-          fontFamily: 'sans-serif',
+            'radial-gradient(circle at 85% 20%, rgba(201,168,106,0.22), transparent 50%)',
+          color: '#F3EFE6',
+          fontFamily: 'serif',
         }}
       >
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: 20,
-            marginBottom: 40,
+            justifyContent: 'space-between',
+            borderBottom: '1px solid rgba(243,239,230,0.14)',
+            paddingBottom: 24,
+            fontSize: 18,
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+            color: '#C9A86A',
+            fontFamily: 'sans-serif',
           }}
         >
+          <span>{siteConfig.location}</span>
+          <span>Mobile Engineering · Flutter</span>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div
             style={{
-              width: 72,
-              height: 72,
-              borderRadius: 18,
-              background: 'linear-gradient(135deg,#0A84FF,#5AC8FA)',
               display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 34,
-              fontWeight: 700,
+              alignItems: 'baseline',
+              fontSize: 92,
+              fontWeight: 400,
+              lineHeight: 1.0,
+              letterSpacing: '-0.02em',
             }}
           >
-            MJ
+            <span>{siteConfig.name}</span>
           </div>
-          <div style={{ fontSize: 26, color: '#94a3b8' }}>{siteConfig.location}</div>
+          <div
+            style={{
+              fontSize: 32,
+              marginTop: 22,
+              color: '#DFC592',
+              fontFamily: 'sans-serif',
+              fontWeight: 400,
+            }}
+          >
+            {siteConfig.role}
+          </div>
         </div>
-        <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.1 }}>
-          {siteConfig.name}
-        </div>
+
         <div
           style={{
-            fontSize: 40,
-            marginTop: 16,
-            background: 'linear-gradient(90deg,#0A84FF,#5AC8FA)',
-            backgroundClip: 'text',
-            color: 'transparent',
-            fontWeight: 600,
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            borderTop: '1px solid rgba(243,239,230,0.14)',
+            paddingTop: 24,
+            fontSize: 22,
+            color: '#A39D92',
+            fontFamily: 'sans-serif',
           }}
         >
-          {siteConfig.role}
-        </div>
-        <div
-          style={{
-            fontSize: 26,
-            color: '#94a3b8',
-            marginTop: 28,
-            maxWidth: 900,
-          }}
-        >
-          3+ years building high-performance Android & iOS apps with Flutter.
+          <span>Android &amp; iOS · Clean Architecture · Dubai, UAE</span>
+          <span style={{ color: '#F3EFE6' }}>junaidkarimbil.in</span>
         </div>
       </div>
     ),

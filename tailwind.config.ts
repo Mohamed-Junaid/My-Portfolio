@@ -11,48 +11,38 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
         arabic: ['var(--font-arabic)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       colors: {
+        obsidian: 'rgb(var(--bg) / <alpha-value>)',
+        charcoal: 'rgb(var(--bg-elev) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        ivory: 'rgb(var(--fg) / <alpha-value>)',
+        stone: 'rgb(var(--muted) / <alpha-value>)',
         accent: {
-          DEFAULT: '#0A84FF',
-          soft: '#5AC8FA',
-          deep: '#0060DF',
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          soft: 'rgb(var(--accent-soft) / <alpha-value>)',
+          deep: 'rgb(var(--accent-deep) / <alpha-value>)',
         },
       },
       maxWidth: {
-        content: '1120px',
+        content: '1240px',
       },
       keyframes: {
-        'fade-up': {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-24px)' },
-        },
-        'gradient-move': {
-          '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
-          '33%': { transform: 'translate(30px, -30px) scale(1.1)' },
-          '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
-        },
         marquee: {
           '0%': { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-50%)' },
         },
-        shimmer: {
-          '100%': { transform: 'translateX(100%)' },
+        'marquee-rtl': {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(50%)' },
         },
       },
       animation: {
-        'fade-up': 'fade-up 0.6s ease-out forwards',
-        float: 'float 8s ease-in-out infinite',
-        'gradient-move': 'gradient-move 18s ease-in-out infinite',
-        marquee: 'marquee 32s linear infinite',
-      },
-      backdropBlur: {
-        xs: '2px',
+        marquee: 'marquee 48s linear infinite',
+        'marquee-rtl': 'marquee-rtl 48s linear infinite',
       },
     },
   },

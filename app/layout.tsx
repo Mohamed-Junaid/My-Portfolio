@@ -1,13 +1,32 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Cairo } from 'next/font/google'
+import {
+  Plus_Jakarta_Sans,
+  Playfair_Display,
+  JetBrains_Mono,
+  Cairo,
+} from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { LanguageProvider } from '@/context/LanguageContext'
+import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics'
 import { siteConfig } from '@/data/site'
 
-const inter = Inter({
+const sans = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-sans',
+  display: 'swap',
+})
+
+const serif = Playfair_Display({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
+})
+
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
   display: 'swap',
 })
 
@@ -48,7 +67,6 @@ export const metadata: Metadata = {
     title: `${siteConfig.name} — ${siteConfig.role}`,
     description: siteConfig.description,
     siteName: `${siteConfig.name} Portfolio`,
-    // Social share image is generated automatically by app/opengraph-image.tsx
   },
   twitter: {
     card: 'summary_large_image',
@@ -78,8 +96,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fafafc' },
-    { media: '(prefers-color-scheme: dark)', color: '#06080f' },
+    { media: '(prefers-color-scheme: light)', color: '#d8cfc1' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a09' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -121,8 +139,7 @@ export default function RootLayout({
       lang="en"
       dir="ltr"
       suppressHydrationWarning
-      className={`${inter.variable} ${cairo.variable} dark`}
-      style={{ colorScheme: 'dark' }}
+      className={`${sans.variable} ${serif.variable} ${mono.variable} ${cairo.variable}`}
     >
       <head>
         <script
@@ -131,7 +148,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen font-sans antialiased">
+      <body className="min-h-screen bg-obsidian font-sans text-ivory antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -139,6 +156,7 @@ export default function RootLayout({
         <ThemeProvider>
           <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>
+        <GoogleAnalytics />
       </body>
     </html>
   )

@@ -1,34 +1,78 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Image from 'next/image'
-import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useSpring,
+  useMotionValueEvent,
+} from 'framer-motion'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { siteConfig } from '@/data/site'
-import { useProfileImage } from '@/lib/useProfileImage'
 import { useLanguage } from '@/context/LanguageContext'
 import { LanguageToggle } from '@/components/ui/LanguageToggle'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import { EDITORIAL_EASE } from '@/components/ui/MotionPrimitives'
+import { trackEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
+
+const SECTION_IDS = ['about', 'skills', 'experience', 'projects', 'education', 'contact']
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const showAvatar = useProfileImage()
-  const { scrollY } = useScroll()
+  const [active, setActive] = useState<string>('')
+  const { scrollY, scrollYProgress } = useScroll()
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  })
   const { t, isArabic } = useLanguage()
 
   const links = [
-    { label: t.nav.about, href: '#about' },
-    { label: t.nav.skills, href: '#skills' },
-    { label: t.nav.experience, href: '#experience' },
-    { label: t.nav.projects, href: '#projects' },
-    { label: t.nav.education, href: '#education' },
-    { label: t.nav.contact, href: '#contact' },
+    { id: 'about', label: t.nav.about, href: '#about' },
+    { id: 'skills', label: t.nav.skills, href: '#skills' },
+    { id: 'experience', label: t.nav.experience, href: '#experience' },
+    { id: 'projects', label: t.nav.projects, href: '#projects' },
+    { id: 'education', label: t.nav.education, href: '#education' },
+    { id: 'contact', label: t.nav.contact, href: '#contact' },
   ]
 
-  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 24))
+  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 32))
 
-  // Lock scroll when the mobile menu is open.
+  // Track active section as the user scrolls
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+        if (visible[0]?.target?.id) {
+          setActive(visible[0].target.id)
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: [0, 0.25, 0.5] }
+    )
+
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+
+    const onScrollTop = () => {
+      if (window.scrollY < 260) setActive('')
+    }
+    window.addEventListener('scroll', onScrollTop, { passive: true })
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScrollTop)
+    }
+  }, [])
+
+  // Lock scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
     return () => {
@@ -36,112 +80,142 @@ export function Navbar() {
     }
   }, [open])
 
+  const displayName = isArabic ? t.hero.name : siteConfig.name
+
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4"
-    >
-      <nav
+    <>
+      <motion.header
+        initial={{ y: -24, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.7, delay: 0.2, ease: EDITORIAL_EASE }}
         className={cn(
-          'flex w-full max-w-content items-center justify-between rounded-2xl px-3.5 py-2.5 transition-all duration-300 sm:px-6',
-          scrolled ? 'glass-strong shadow-lg shadow-black/5' : 'bg-transparent'
+          'fixed inset-x-0 top-0 z-50 transition-all duration-500',
+          scrolled
+            ? 'bg-obsidian/80 backdrop-blur-md border-b border-ivory/[0.08]'
+            : 'bg-transparent border-b border-transparent'
         )}
       >
-        <a
-          href="#home"
-          className="flex items-center gap-2.5 text-base font-bold tracking-tight"
+        {/* Scroll reading progress hairline */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: progress }}
+          className="absolute inset-x-0 bottom-0 h-[1px] origin-left rtl:origin-right bg-accent/80"
+        />
+
+        <nav
+          aria-label="Primary"
+          className="section flex h-20 items-center justify-between"
         >
-          {showAvatar && (
-            <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full ring-2 ring-accent/30">
-              <Image
-                src={siteConfig.profile.image}
-                alt={siteConfig.name}
-                fill
-                quality={95}
-                sizes="72px"
-                className="object-cover object-[center_15%]"
-              />
-            </span>
-          )}
-          <span className="whitespace-nowrap">{isArabic ? t.hero.name : siteConfig.name}</span>
-        </a>
-
-        <ul className="hidden items-center gap-1 md:flex">
-          {links.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="relative rounded-full px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:text-accent"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex items-center gap-2">
-          <LanguageToggle />
+          {/* Wordmark */}
           <a
-            href="#contact"
-            className="hidden whitespace-nowrap rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition-all hover:brightness-110 md:inline-flex"
+            href="#home"
+            className="group flex items-baseline whitespace-nowrap"
           >
-            {t.nav.letsTalk}
+            <span className="font-serif text-[1.45rem] tracking-tight text-ivory transition-colors duration-300 group-hover:text-accent">
+              {displayName}
+            </span>
           </a>
-          <button
-            type="button"
-            aria-label="Toggle navigation menu"
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="glass flex h-10 w-10 items-center justify-center rounded-full text-muted md:hidden"
-          >
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
-        </div>
-      </nav>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
-            className="glass-strong absolute inset-x-4 top-20 rounded-2xl p-4 shadow-xl md:hidden"
-          >
-            <ul className="flex flex-col">
-              {links.map((link) => (
+          {/* Desktop nav links */}
+          <ul className="hidden items-center gap-7 lg:flex">
+            {links.map((link) => {
+              const isActive = active === link.id
+              return (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    onClick={() => setOpen(false)}
-                    className="block rounded-xl px-4 py-3 text-base font-medium text-muted transition-colors hover:bg-accent/10 hover:text-accent"
+                    className={cn(
+                      'relative py-1.5 text-[13px] tracking-wide transition-colors duration-300',
+                      isActive ? 'text-ivory' : 'text-stone hover:text-ivory'
+                    )}
                   >
                     {link.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-underline"
+                        transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                        className="absolute inset-x-0 -bottom-0.5 h-px bg-accent"
+                      />
+                    )}
                   </a>
                 </li>
-              ))}
-              <li className="mt-3 flex flex-col gap-3 border-t border-black/5 pt-3 dark:border-white/5">
-                <div className="flex items-center justify-between px-2">
-                  <span className="text-xs uppercase tracking-wider text-muted font-medium">
-                    {isArabic ? 'اللغة' : 'Language'}
-                  </span>
-                  <LanguageToggle />
-                </div>
-                <a
-                  href="#contact"
-                  onClick={() => setOpen(false)}
-                  className="block rounded-xl bg-accent px-4 py-3 text-center text-base font-semibold text-white shadow-lg shadow-accent/25"
+              )
+            })}
+          </ul>
+
+          {/* Right actions */}
+          <div className="flex items-center gap-3">
+            <LanguageToggle className="hidden sm:inline-flex" />
+            <ThemeToggle />
+
+            <a
+              href="#contact"
+              onClick={() => trackEvent('click_contact', { location: 'navbar' })}
+              className="hidden items-center gap-1.5 border border-ivory/25 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ivory transition-all duration-300 hover:border-accent hover:bg-accent hover:text-obsidian md:inline-flex"
+            >
+              <span>{t.nav.letsTalk}</span>
+              <ArrowUpRight size={13} />
+            </a>
+
+            <button
+              type="button"
+              aria-label="Toggle navigation menu"
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-ivory/15 text-ivory transition-colors hover:border-accent hover:text-accent lg:hidden"
+            >
+              {open ? <X size={16} /> : <Menu size={16} />}
+            </button>
+          </div>
+        </nav>
+      </motion.header>
+
+      {/* Full-screen editorial mobile drawer */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' }}
+            animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+            exit={{ opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' }}
+            transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-obsidian px-8 pb-12 pt-28 lg:hidden"
+          >
+            <ul className="flex flex-col border-t border-ivory/10">
+              {links.map((link, i) => (
+                <motion.li
+                  key={link.href}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 + i * 0.04, duration: 0.4, ease: EDITORIAL_EASE }}
+                  className="border-b border-ivory/10"
                 >
-                  {t.nav.letsTalk}
-                </a>
-              </li>
+                  <a
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-between py-4"
+                  >
+                    <span className="font-serif text-3xl text-ivory">{link.label}</span>
+                    <span className="font-mono text-xs text-accent">
+                      0{i + 1}
+                    </span>
+                  </a>
+                </motion.li>
+              ))}
             </ul>
+
+            <div className="flex items-center justify-between pt-8">
+              <LanguageToggle />
+              <a
+                href={`mailto:${siteConfig.email}`}
+                onClick={() => setOpen(false)}
+                className="font-mono text-xs text-stone hover:text-accent"
+              >
+                {siteConfig.email}
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </>
   )
 }

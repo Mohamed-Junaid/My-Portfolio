@@ -25,8 +25,8 @@ export const about = {
 
 export const stats = [
   { value: 3, suffix: '+', label: 'Years Experience' },
-  { value: 7, suffix: '+', label: 'Apps Shipped' },
-  { value: 2, suffix: '', label: 'Platforms (iOS & Android)' },
+  { value: 5, suffix: '', label: 'Published Apps' },
+  { value: 3, suffix: '', label: 'Platforms (iOS, Android & Web)' },
   { value: 100, suffix: '%', label: 'Client Focused' },
 ]
 

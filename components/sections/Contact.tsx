@@ -9,6 +9,7 @@ import {
   Phone,
   Send,
   CheckCircle2,
+  type LucideIcon,
 } from 'lucide-react'
 import type { ComponentType } from 'react'
 import { WhatsAppIcon } from '@/components/ui/icons/WhatsAppIcon'
@@ -17,9 +18,11 @@ import { Reveal } from '@/components/ui/Reveal'
 import { Button } from '@/components/ui/Button'
 import { siteConfig } from '@/data/site'
 import { useLanguage } from '@/context/LanguageContext'
+import { trackEvent } from '@/lib/analytics'
 
 type Detail = {
-  Icon: ComponentType<{ size?: string | number; className?: string }>
+  key: string
+  Icon: LucideIcon | ComponentType<{ size?: string | number; className?: string }>
   label: string
   value: string
   href: string
@@ -28,14 +31,15 @@ type Detail = {
 }
 
 const fieldClass =
-  'w-full rounded-xl border border-black/10 bg-white/50 px-4 py-3 text-sm outline-none transition-all placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/30 dark:border-white/10 dark:bg-white/5'
+  'w-full rounded-xl border border-ivory/15 bg-obsidian/55 px-4 py-3 text-sm text-ivory outline-none transition-all placeholder:text-stone/60 focus:border-accent focus:ring-1 focus:ring-accent/40'
 
 export function Contact() {
   const [sent, setSent] = useState(false)
-  const { t } = useLanguage()
+  const { t, isArabic } = useLanguage()
 
   const details: Detail[] = [
     {
+      key: 'email',
       Icon: Mail,
       label: t.contact.labels.email,
       value: siteConfig.email,
@@ -43,6 +47,7 @@ export function Contact() {
       dir: 'ltr',
     },
     {
+      key: 'phone',
       Icon: Phone,
       label: t.contact.labels.phone,
       value: siteConfig.phone,
@@ -50,6 +55,7 @@ export function Contact() {
       dir: 'ltr',
     },
     {
+      key: 'whatsapp',
       Icon: WhatsAppIcon,
       label: t.contact.labels.whatsapp,
       value: t.contact.values.whatsappChat,
@@ -57,6 +63,7 @@ export function Contact() {
       external: true,
     },
     {
+      key: 'linkedin',
       Icon: Linkedin,
       label: t.contact.labels.linkedin,
       value: t.contact.values.linkedinConnect,
@@ -64,6 +71,7 @@ export function Contact() {
       external: true,
     },
     {
+      key: 'instagram',
       Icon: Instagram,
       label: t.contact.labels.instagram,
       value: '@junu__14',
@@ -72,6 +80,7 @@ export function Contact() {
       dir: 'ltr',
     },
     {
+      key: 'location',
       Icon: MapPin,
       label: t.contact.labels.location,
       value: t.contact.values.locationVal,
@@ -88,8 +97,9 @@ export function Contact() {
     const subject = String(data.get('subject') ?? '')
     const message = String(data.get('message') ?? '')
 
+    trackEvent('submit_contact_form', { location: 'contact_form' })
+
     const body = `Name: ${name}%0AEmail: ${email}%0A%0A${message}`
-    // Open the user's mail client pre-filled — no backend required.
     window.location.href = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
       subject
     )}&body=${body}`
@@ -107,57 +117,91 @@ export function Contact() {
         description={t.contact.description}
       />
 
+      {/* Original 5-column arrangement: 2-col details + 3-col form */}
       <div className="grid gap-6 lg:grid-cols-5">
-        {/* Details */}
+        {/* Details panel (curved dark studio surface) */}
         <Reveal className="lg:col-span-2">
-          <div className="glass flex h-full flex-col gap-3 rounded-3xl p-6 sm:p-8">
-            <h3 className="text-lg font-semibold">{t.contact.getInTouch}</h3>
-            <p className="text-sm text-muted">
-              {t.contact.getInTouchSub}
-            </p>
-            <div className="mt-3 space-y-3">
-              {details.map(({ Icon, label, value, href, external, dir }) => (
-                <a
-                  key={label}
-                  href={href}
-                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="group flex items-center gap-4 rounded-2xl p-3 transition-colors hover:bg-accent/5"
-                >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent transition-transform group-hover:scale-110">
-                    <Icon size={19} />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-xs uppercase tracking-wider text-muted">
-                      {label}
-                    </span>
-                    <span className="block truncate font-medium">
-                      <bdi
-                        dir={dir}
-                        style={
-                          dir === 'ltr'
-                            ? { direction: 'ltr', unicodeBidi: 'isolate' }
-                            : undefined
+          <div className="studio-surface relative flex h-full flex-col gap-3 overflow-hidden rounded-3xl p-6 sm:p-8">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-16 -right-16 h-56 w-56 rounded-full blur-[100px]"
+              style={{ background: 'rgba(201,168,106,0.16)' }}
+            />
+
+            <div className="relative">
+              <h3
+                className={
+                  isArabic
+                    ? 'studio-ink font-arabic text-lg font-semibold'
+                    : 'studio-ink font-serif text-2xl font-normal tracking-tight'
+                }
+              >
+                {t.contact.getInTouch}
+              </h3>
+              <p className="studio-muted mt-1 text-sm">{t.contact.getInTouchSub}</p>
+
+              <div className="mt-5 space-y-2.5">
+                {details.map(({ key, Icon, label, value, href, external, dir }) => {
+                  const isLink = href !== '#'
+                  return (
+                    <a
+                      key={label}
+                      href={href}
+                      aria-disabled={!isLink}
+                      onClick={(e) => {
+                        if (!isLink) {
+                          e.preventDefault()
+                        } else {
+                          trackEvent(`click_${key}`, {
+                            location: 'contact_section',
+                          })
                         }
-                      >
-                        {dir === 'ltr' ? `\u200E${value}\u200E` : value}
-                      </bdi>
-                    </span>
-                  </span>
-                </a>
-              ))}
+                      }}
+                      {...(external
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
+                      className="group flex items-center gap-4 rounded-2xl p-2.5 transition-colors hover:bg-white/[0.06]"
+                    >
+                      <span className="studio-accent flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C9A86A]/30 bg-[#C9A86A]/10 transition-transform group-hover:scale-105">
+                        <Icon size={18} />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="studio-accent block font-mono text-[10px] uppercase tracking-[0.18em] opacity-85">
+                          {label}
+                        </span>
+                        <span className="studio-ink block truncate text-sm font-medium">
+                          <bdi
+                            dir={dir}
+                            style={
+                              dir === 'ltr'
+                                ? { direction: 'ltr', unicodeBidi: 'isolate' }
+                                : undefined
+                            }
+                          >
+                            {dir === 'ltr' ? `\u200E${value}\u200E` : value}
+                          </bdi>
+                        </span>
+                      </span>
+                    </a>
+                  )
+                })}
+              </div>
             </div>
           </div>
         </Reveal>
 
-        {/* Form */}
+        {/* Form card */}
         <Reveal delay={1} className="lg:col-span-3">
           <form
             onSubmit={handleSubmit}
-            className="glass flex h-full flex-col gap-4 rounded-3xl p-6 sm:p-8"
+            className="flex h-full flex-col gap-4 rounded-3xl border border-ivory/15 bg-charcoal/80 p-6 sm:p-8"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="name" className="mb-1.5 block text-sm font-medium">
+                <label
+                  htmlFor="name"
+                  className="mb-1.5 block font-mono text-[10.5px] uppercase tracking-[0.16em] text-stone"
+                >
                   {t.contact.form.name}
                 </label>
                 <input
@@ -171,7 +215,10 @@ export function Contact() {
                 />
               </div>
               <div>
-                <label htmlFor="email" className="mb-1.5 block text-sm font-medium">
+                <label
+                  htmlFor="email"
+                  className="mb-1.5 block font-mono text-[10.5px] uppercase tracking-[0.16em] text-stone"
+                >
                   {t.contact.form.email}
                 </label>
                 <input
@@ -187,7 +234,10 @@ export function Contact() {
             </div>
 
             <div>
-              <label htmlFor="subject" className="mb-1.5 block text-sm font-medium">
+              <label
+                htmlFor="subject"
+                className="mb-1.5 block font-mono text-[10.5px] uppercase tracking-[0.16em] text-stone"
+              >
                 {t.contact.form.subject}
               </label>
               <input
@@ -201,7 +251,10 @@ export function Contact() {
             </div>
 
             <div className="flex flex-1 flex-col">
-              <label htmlFor="message" className="mb-1.5 block text-sm font-medium">
+              <label
+                htmlFor="message"
+                className="mb-1.5 block font-mono text-[10.5px] uppercase tracking-[0.16em] text-stone"
+              >
                 {t.contact.form.message}
               </label>
               <textarea
@@ -217,11 +270,11 @@ export function Contact() {
             <Button type="submit" className="mt-2 w-full sm:w-auto sm:self-start">
               {sent ? (
                 <>
-                  <CheckCircle2 size={18} /> {t.contact.form.sentSuccess}
+                  <CheckCircle2 size={16} /> {t.contact.form.sentSuccess}
                 </>
               ) : (
                 <>
-                  <Send size={18} /> {t.contact.form.submit}
+                  <Send size={16} /> {t.contact.form.submit}
                 </>
               )}
             </Button>

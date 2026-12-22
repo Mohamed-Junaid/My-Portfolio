@@ -10,10 +10,10 @@ export function ThemeProvider({
   return (
     <NextThemesProvider
       attribute="class"
-      forcedTheme="dark"
       defaultTheme="dark"
       enableSystem={false}
       disableTransitionOnChange
+      storageKey="portfolio_theme"
       {...props}
     >
       {children}

@@ -17,7 +17,7 @@ export const siteConfig = {
   description:
     'Specializing in high-performance Android and iOS applications with 3+ years of production experience. Passionate about clean architecture, scalable mobile solutions, AI-assisted development, and delivering seamless user experiences.',
   socials: {
-    linkedin: 'https://www.linkedin.com/in/mohamedjunaid-5a39362a2',
+    linkedin: 'https://www.linkedin.com/in/mohamed-junaid-5a39362a2/',
     instagram: 'https://www.instagram.com/junu__14',
     email: 'mailto:junaidkarimbil14@gmail.com',
     whatsapp: 'https://wa.me/971562951800',

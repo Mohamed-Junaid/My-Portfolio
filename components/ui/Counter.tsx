@@ -33,7 +33,12 @@ export function Counter({ value, suffix = '', duration = 1600 }: Props) {
   }, [inView, value, duration])
 
   return (
-    <span ref={ref}>
+    <span
+      ref={ref}
+      dir="ltr"
+      className="inline-block"
+      style={{ direction: 'ltr', unicodeBidi: 'isolate' }}
+    >
       {display}
       {suffix}
     </span>

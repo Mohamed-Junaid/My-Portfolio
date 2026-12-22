@@ -1,14 +1,12 @@
 'use client'
 
-import Image from 'next/image'
 import { SocialLinks } from '@/components/ui/SocialLinks'
-import { useProfileImage } from '@/lib/useProfileImage'
+import { HairlineRule } from '@/components/ui/MotionPrimitives'
 import { siteConfig } from '@/data/site'
 import { useLanguage } from '@/context/LanguageContext'
 
 export function Footer() {
   const year = new Date().getFullYear()
-  const showAvatar = useProfileImage()
   const { t, isArabic } = useLanguage()
 
   const links = [
@@ -23,52 +21,48 @@ export function Footer() {
   const displayName = isArabic ? t.hero.name : siteConfig.name
 
   return (
-    <footer className="section scroll-mt-24 pb-10 pt-16">
-      <div className="glass-strong rounded-3xl p-8 sm:p-12">
-        <div className="flex flex-col items-center gap-8 text-center md:flex-row md:justify-between md:text-start">
-          <div>
-            <a href="#home" className="flex items-center justify-center gap-2.5 md:justify-start">
-              {showAvatar && (
-                <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full ring-2 ring-accent/30">
-                  <Image
-                    src={siteConfig.profile.image}
-                    alt={displayName}
-                    fill
-                    quality={95}
-                    sizes="72px"
-                    className="object-cover object-[center_15%]"
-                  />
-                </span>
-              )}
-              <span className="text-lg font-bold">{displayName}</span>
-            </a>
-            <p className="mt-3 max-w-sm text-sm text-muted">
-              {t.footer.tagline}
-            </p>
-          </div>
+    <footer className="section pb-12 pt-10">
+      <HairlineRule />
 
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-              {links.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-muted transition-colors hover:text-accent"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-
-        <div className="mt-10 flex flex-col items-center gap-6 border-t border-black/5 pt-8 dark:border-white/5 md:flex-row md:justify-between">
-          <p className="text-sm text-muted">
-            © {year} {displayName}. {t.footer.rights}
+      <div className="flex flex-col gap-10 py-14 md:flex-row md:items-end md:justify-between">
+        <div>
+          <a href="#home" className="inline-block">
+            <span
+              className={
+                isArabic
+                  ? 'font-arabic text-3xl font-semibold text-ivory sm:text-4xl'
+                  : 'font-serif text-4xl font-normal tracking-tight text-ivory sm:text-5xl'
+              }
+            >
+              {displayName}
+            </span>
+          </a>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-stone">
+            {t.footer.tagline}
           </p>
-          <SocialLinks />
         </div>
+
+        <nav aria-label="Footer">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2.5">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="text-sm text-stone transition-colors duration-300 hover:text-ivory"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      <div className="flex flex-col items-start justify-between gap-6 border-t border-ivory/10 pt-8 sm:flex-row sm:items-center">
+        <p className="font-mono text-[11px] tracking-wider text-stone/75">
+          © {year} {displayName}. {t.footer.rights}
+        </p>
+        <SocialLinks location="footer" />
       </div>
     </footer>
   )

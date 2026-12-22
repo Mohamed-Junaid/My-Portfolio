@@ -1,66 +1,56 @@
 'use client'
 
-import { Globe } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
+import { trackEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 type LanguageToggleProps = {
   className?: string
-  showIcon?: boolean
 }
 
-export function LanguageToggle({
-  className,
-  showIcon = true,
-}: LanguageToggleProps) {
-  const { locale, setLocale, t } = useLanguage()
+export function LanguageToggle({ className }: LanguageToggleProps) {
+  const { locale, setLocale } = useLanguage()
 
   return (
     <div
       role="group"
       aria-label="Language selector"
       className={cn(
-        'glass inline-flex items-center gap-0.5 rounded-full p-1 shadow-sm transition-colors',
+        'inline-flex items-center gap-1 font-mono text-[11px] tracking-wider',
         className
       )}
     >
-      {showIcon && (
-        <span className="ps-1.5 pe-1 text-muted" aria-hidden="true">
-          <Globe size={14} className="opacity-75" />
-        </span>
-      )}
-
       <button
         type="button"
-        onClick={() => setLocale('en')}
+        onClick={() => {
+          setLocale('en')
+          trackEvent('click_language_en')
+        }}
         aria-pressed={locale === 'en'}
         aria-label="Switch to English"
         className={cn(
-          'relative rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide transition-all duration-200',
-          locale === 'en'
-            ? 'bg-accent text-white shadow-sm shadow-accent/25'
-            : 'text-muted hover:text-[rgb(var(--fg))]'
+          'px-1.5 py-0.5 transition-colors duration-200',
+          locale === 'en' ? 'text-accent font-semibold' : 'text-stone hover:text-ivory'
         )}
       >
         EN
       </button>
-
+      <span aria-hidden className="text-ivory/35">/</span>
       <button
         type="button"
-        onClick={() => setLocale('ar')}
+        onClick={() => {
+          setLocale('ar')
+          trackEvent('click_language_ar')
+        }}
         aria-pressed={locale === 'ar'}
         aria-label="التبديل إلى العربية"
         className={cn(
-          'relative rounded-full px-2.5 py-1 font-arabic text-xs font-semibold transition-all duration-200',
-          locale === 'ar'
-            ? 'bg-accent text-white shadow-sm shadow-accent/25'
-            : 'text-muted hover:text-[rgb(var(--fg))]'
+          'px-1.5 py-0.5 font-arabic text-xs transition-colors duration-200',
+          locale === 'ar' ? 'text-accent font-semibold' : 'text-stone hover:text-ivory'
         )}
       >
-        <span className="hidden sm:inline">العربية</span>
-        <span className="sm:hidden">عربي</span>
+        عربي
       </button>
     </div>
   )
 }
-

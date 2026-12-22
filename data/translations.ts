@@ -180,7 +180,7 @@ export const translations: Record<Locale, Translations> = {
       stats: [
         { value: 3, suffix: '+', label: 'Years Experience' },
         { value: 7, suffix: '+', label: 'Apps Shipped' },
-        { value: 2, suffix: '', label: 'Platforms (iOS & Android)' },
+        { value: 3, suffix: '', label: 'Platforms (iOS, Android & Web)' },
         { value: 100, suffix: '%', label: 'Client Focused' },
       ],
     },
@@ -434,13 +434,13 @@ export const translations: Record<Locale, Translations> = {
       facts: [
         { label: 'المسمى الوظيفي', value: 'مطور تطبيقات محمولة' },
         { label: 'الموقع', value: 'دبي، الإمارات' },
-        { label: 'الخبرة', value: '+3 سنوات' },
+        { label: 'الخبرة', value: '\u200E3+\u200E سنوات' },
         { label: 'حالياً', value: 'ماجستير تطبيقات الحاسوب (MCA) — جامعة مانيبال جايبور' },
       ],
       stats: [
         { value: 3, suffix: '+', label: 'سنوات خبرة' },
         { value: 7, suffix: '+', label: 'تطبيقات منشورة' },
-        { value: 2, suffix: '', label: 'منصات (iOS وأندرويد)' },
+        { value: 3, suffix: '', label: 'منصات (iOS، أندرويد وويب)' },
         { value: 100, suffix: '%', label: 'تركيز على رضا العميل' },
       ],
     },

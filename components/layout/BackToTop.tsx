@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from 'framer-motion'
 import { useLanguage } from '@/context/LanguageContext'
+import { EDITORIAL_EASE } from '@/components/ui/MotionPrimitives'
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false)
@@ -19,13 +20,14 @@ export function BackToTop() {
           type="button"
           aria-label={t.backToTop.ariaLabel}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          initial={{ opacity: 0, scale: 0.6, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.6, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 16 }}
+          transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
           whileHover={{ y: -3 }}
-          className="glass-strong fixed bottom-6 end-6 z-40 flex h-12 w-12 items-center justify-center rounded-full text-accent shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="fixed bottom-6 end-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-ivory/20 bg-obsidian/85 text-ivory backdrop-blur-md transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
         >
-          <ArrowUp size={20} />
+          <ArrowUp size={16} />
         </motion.button>
       )}
     </AnimatePresence>
