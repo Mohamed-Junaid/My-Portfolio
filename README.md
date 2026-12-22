@@ -118,7 +118,7 @@ vercel --prod   # production deployment
 
 ### 📊 Analytics
 
-Visits and `click_*` events go to [Umami](https://cloud.umami.is) in production builds; analytics is off in `npm run dev`. The website ID and allowed domains are in `lib/analytics.ts`.
+Visits and `click_*` events go to Google Analytics 4 and [Umami](https://cloud.umami.is) in production builds; analytics is off in `npm run dev`. The GA Measurement ID, Umami website ID and allowed domains are in `lib/analytics.ts`.
 
 ### 🌐 Connect a Custom Domain
 
