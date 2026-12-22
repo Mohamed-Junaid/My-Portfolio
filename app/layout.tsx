@@ -8,7 +8,7 @@ import {
 import './globals.css'
 import { ThemeProvider } from '@/components/theme/ThemeProvider'
 import { LanguageProvider } from '@/context/LanguageContext'
-import { GA_MEASUREMENT_ID } from '@/lib/analytics'
+import { GA_MEASUREMENT_ID, GTM_ID } from '@/lib/analytics'
 import { siteConfig } from '@/data/site'
 
 const sans = Plus_Jakarta_Sans({
@@ -144,7 +144,7 @@ export default function RootLayout({
       <head>
         <script
           async
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
         />
         <script
           dangerouslySetInnerHTML={{
